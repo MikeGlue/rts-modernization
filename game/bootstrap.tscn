@@ -1,0 +1,123 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://bootstrap.gd" id="1_bootstrap"]
+[ext_resource type="Script" path="res://field_hud.gd" id="2_hud"]
+
+[sub_resource type="Environment" id="Environment_yard"]
+background_mode = 1
+background_color = Color(0.17, 0.20, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.87, 0.80, 1)
+ambient_light_energy = 0.62
+
+[node name="Bootstrap" type="Node3D"]
+script = ExtResource("1_bootstrap")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(20, 20, 20)
+rotation = Vector3(-0.61548, 0.785398, 0)
+projection = 1
+current = true
+size = 32.0
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.5, 0)
+light_energy = 0.82
+
+[node name="YardEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yard")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Overlay" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_hud")
+
+[node name="Brief" type="PanelContainer" parent="HUD/Overlay"]
+anchor_right = 0.53
+offset_left = 12.0
+offset_top = 12.0
+grow_vertical = 1
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="HUD/Overlay/Brief"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Readout" type="Label" parent="HUD/Overlay/Brief/Column"]
+layout_mode = 2
+autowrap_mode = 3
+mouse_filter = 2
+text = "No selection"
+
+[node name="Session" type="HFlowContainer" parent="HUD/Overlay/Brief/Column"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Commands" type="PanelContainer" parent="HUD/Overlay"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="HUD/Overlay/Commands"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="HUD/Overlay/Commands/Actions"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buildings" type="GridContainer" parent="HUD/Overlay/Commands/Actions"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/v_separation = 1
+columns = 2
+
+[node name="Navigation" type="PanelContainer" parent="HUD/Overlay"]
+anchor_left = 0.54
+anchor_right = 1.0
+offset_top = 12.0
+offset_right = -12.0
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="HUD/Overlay/Navigation"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HFlowContainer" parent="HUD/Overlay/Navigation/Column"]
+layout_mode = 2
+alignment = 2
+mouse_filter = 2
+
+[node name="TextSize" type="Label" parent="HUD/Overlay/Navigation/Column"]
+layout_mode = 2
+horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="Help" type="PanelContainer" parent="HUD/Overlay"]
+visible = false
+anchor_left = 0.53
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_vertical = 0
+
+[node name="Guide" type="Label" parent="HUD/Overlay/Help"]
+layout_mode = 2
+theme_override_constants/line_spacing = 1
+text = "Left click / drag: select\nRight / Space: command\nArrows / edges: pan\nWheel / + / -: zoom\nC: pick / W: next worker\nG grid, N sound, V speed\nTab / Enter: use buttons\nEsc: cancel or focus map"

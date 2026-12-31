@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rts-modernization:provenance",
+  "title": "Fact provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "evidence_id", "locator"],
+  "properties": {
+    "kind": {"enum": ["file_metadata", "gameplay_observation", "synthetic"]},
+    "evidence_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"},
+    "locator": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$"}
+  },
+  "if": {"properties": {"kind": {"const": "file_metadata"}}},
+  "then": {"required": ["source_sha256"]}
+}

@@ -19,6 +19,13 @@ This document is a self-contained handoff for starting a hobby project in VS Cod
 6. Make the analysis process repeatable and evidence-based.
 
 ### Not yet decided
+
+> **Update 2026-12-30:** The user decided the goal: a **private** game that looks
+> like Galactic Battlegrounds on a modern engine (Godot). It loads art, sound and data
+> at runtime from the user's own installed copy, adds local visual upgrades, and uses
+> reimagined gameplay built on the existing prototype. That settles fidelity, visual
+> direction and private use below. See [roadmap.md](roadmap.md). All guardrails still apply.
+
 - Target platforms (Windows-only, Linux, consoles, browser, etc.).
 - Desired fidelity (near-identical gameplay versus original spiritual successor).
 - Visual direction (2D/isometric, 3D with isometric camera, other).

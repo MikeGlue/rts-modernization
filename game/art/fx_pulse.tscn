@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://art/fx_pulse.gd" id="1_fx"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_pulse"]
+inner_radius = 0.47
+outer_radius = 0.52
+rings = 16
+ring_segments = 5
+
+[node name="Pulse" type="MeshInstance3D"]
+mesh = SubResource("TorusMesh_pulse")
+script = ExtResource("1_fx")

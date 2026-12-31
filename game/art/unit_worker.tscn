@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://art/piece.gd" id="1_piece"]
+
+[node name="WorkerArt" type="Node3D"]
+script = ExtResource("1_piece")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+
+[node name="Detail" type="MeshInstance3D" parent="."]
+position = Vector3(0.10, 0.33, -0.15)
